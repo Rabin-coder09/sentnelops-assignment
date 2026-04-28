@@ -1,0 +1,305 @@
+{
+  "meta": {
+    "generated_at": "2026-04-28T22:07:40.133416",
+    "total_resources": 7,
+    "total_anomalous": 6,
+    "total_clean": 1,
+    "critical_risks": 2,
+    "high_risks": 0
+  },
+  "results": [
+    {
+      "resource_id": "i-1",
+      "is_anomalous": true,
+      "anomaly_type": "over_provisioned",
+      "all_anomaly_types": [
+        "over_provisioned"
+      ],
+      "reason": "The instance has a low CPU utilization of 2% but a high memory utilization of 70%, indicating over-provisioning for compute, and its internet-facing nature with an attached identity poses a security risk if compromised, allowing attackers to gain both network access and cloud permissions. This over-provisioning can lead to unnecessary costs and the security risk can lead to potential data breaches. The combination of these issues makes the resource's current configuration problematic",
+      "summary": "The resource is over-provisioned for compute and has a medium risk level due to being internet-facing with an attached identity",
+      "llm_insight": "The combination of over-provisioning and security risks suggests a potential lack of monitoring and optimization of cloud resources, which could be a broader issue across the organization that needs to be addressed",
+      "suggested_action": "Right-size the instance to match the actual CPU and memory requirements, and review and restrict the IAM role to least privilege to minimize the attack surface",
+      "priority": "high",
+      "estimated_cost_impact": "Reducing the instance size can lead to significant cost savings, potentially up to 50% or more depending on the specific instance type and usage patterns",
+      "confidence": 0.83,
+      "base_confidence": 0.78,
+      "llm_adjustment": 0.05,
+      "security_note": "Resource is internet-facing AND has an identity/role attached. If compromised, attacker gains both network access and cloud permissions. Review and restrict IAM role to least privilege.",
+      "security_risk_level": "MEDIUM",
+      "security_risk_score": 35,
+      "all_security_risks": [
+        {
+          "check": "blast_radius",
+          "severity": "HIGH",
+          "description": "Resource is internet-facing AND has an identity/role attached. If compromised, attacker gains both network access and cloud permissions. Review and restrict IAM role to least privilege.",
+          "recommended_action": "Apply least-privilege IAM policy. Consider removing identity if not needed."
+        }
+      ],
+      "raw_metrics": {
+        "cpu_avg": 2,
+        "cpu_p95": 5,
+        "memory_avg": 70,
+        "network_pct": 10,
+        "internet_facing": true,
+        "identity_attached": true
+      },
+      "llm_used": true,
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    {
+      "resource_id": "i-2",
+      "is_anomalous": true,
+      "anomaly_type": "cpu_spike",
+      "all_anomaly_types": [
+        "cpu_spike"
+      ],
+      "reason": "The CPU p95 value of 98% suggests that the resource is consistently running at or near maximum capacity, which can lead to performance degradation, errors, and potential downtime. This is likely causing the rule engine to flag the resource as anomalous. The high CPU utilization may be due to inefficient application code, inadequate resource allocation, or other underlying issues. The fact that the resource is not internet-facing and does not have an identity attached reduces the security risk, but the performance issue still needs to be addressed",
+      "summary": "The resource is experiencing high CPU utilization with frequent burst spikes, indicating a potential performance issue",
+      "llm_insight": "The combination of high CPU utilization and lack of security risks suggests that the issue may be related to application performance rather than external factors, and further investigation into the application code and resource allocation is warranted",
+      "suggested_action": "Investigate the application code and resource allocation to identify the root cause of the high CPU utilization, and consider scaling up the resource or optimizing the code to improve performance",
+      "priority": "high",
+      "estimated_cost_impact": "If left unaddressed, the high CPU utilization could lead to increased costs due to potential downtime, reduced performance, and decreased user satisfaction. Optimizing the resource allocation and application code could result in cost savings and improved efficiency",
+      "confidence": 0.85,
+      "base_confidence": 0.8,
+      "llm_adjustment": 0.05,
+      "security_note": "No significant security risks detected.",
+      "security_risk_level": "NONE",
+      "security_risk_score": 0,
+      "all_security_risks": [
+        {
+          "check": "no_security_risk_detected",
+          "severity": "NONE",
+          "description": "No significant security risks detected for this resource.",
+          "recommended_action": "Continue monitoring. Maintain regular audits."
+        }
+      ],
+      "raw_metrics": {
+        "cpu_avg": 85,
+        "cpu_p95": 98,
+        "memory_avg": 40,
+        "network_pct": 60,
+        "internet_facing": false,
+        "identity_attached": false
+      },
+      "llm_used": true,
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    {
+      "resource_id": "i-3",
+      "is_anomalous": true,
+      "anomaly_type": "over_provisioned",
+      "all_anomaly_types": [
+        "over_provisioned"
+      ],
+      "reason": "The resource's CPU average utilization is only 1% and memory average utilization is 15%, indicating that the resource is not being fully utilized, resulting in wasted compute resources and unnecessary costs. This over-provisioning can lead to inefficient use of resources and increased costs. The low utilization metrics suggest that the resource can be downsized or optimized to better match the workload requirements",
+      "summary": "The resource i-3 is severely over-provisioned with low CPU and memory utilization, posing a significant cost optimization opportunity",
+      "llm_insight": "The fact that the resource is not internet-facing and does not have an identity attached suggests that it may be an internal resource, and optimizing its utilization could have a significant impact on overall cloud costs",
+      "suggested_action": "Downsize the instance type or adjust the resource allocation to better match the workload requirements, and monitor the resource utilization to ensure optimal performance and cost efficiency",
+      "priority": "medium",
+      "estimated_cost_impact": "Potential cost savings of 50-70% by downsizing the instance type or optimizing resource allocation",
+      "confidence": 0.95,
+      "base_confidence": 0.9,
+      "llm_adjustment": 0.05,
+      "security_note": "No significant security risks detected.",
+      "security_risk_level": "NONE",
+      "security_risk_score": 0,
+      "all_security_risks": [
+        {
+          "check": "no_security_risk_detected",
+          "severity": "NONE",
+          "description": "No significant security risks detected for this resource.",
+          "recommended_action": "Continue monitoring. Maintain regular audits."
+        }
+      ],
+      "raw_metrics": {
+        "cpu_avg": 1,
+        "cpu_p95": 2,
+        "memory_avg": 15,
+        "network_pct": 5,
+        "internet_facing": false,
+        "identity_attached": false
+      },
+      "llm_used": true,
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    {
+      "resource_id": "i-4",
+      "is_anomalous": true,
+      "anomaly_type": "cpu_overload",
+      "all_anomaly_types": [
+        "cpu_overload",
+        "cpu_spike",
+        "memory_pressure",
+        "network_saturation"
+      ],
+      "reason": "The resource's high CPU and memory usage, combined with its internet-facing nature and attached identity, creates a perfect storm for security breaches and performance issues, potentially leading to data exfiltration, DDoS attacks, or denial-of-service conditions. The high network utilization and CPU spikes may indicate active attacks or malware presence. The attached identity and internet-facing nature of the resource amplify the risks, as a compromise could grant attackers both network access and cloud permissions.",
+      "summary": "The resource is critically unstable due to high CPU, memory, and network utilization, posing significant security risks and potential service outages",
+      "llm_insight": "The combination of high CPU, memory, and network utilization, along with the attached identity and internet-facing nature, may indicate a sophisticated attack or a complex security issue that requires immediate attention and a comprehensive incident response",
+      "suggested_action": "Immediately restrict the IAM role to least privilege, investigate and mitigate potential security breaches, and consider scaling up or optimizing the resource to reduce utilization and prevent service outages",
+      "priority": "critical",
+      "estimated_cost_impact": "If left unaddressed, the resource's critical instability could lead to significant costs due to potential security breaches, data losses, and service outages, potentially exceeding $10,000 per hour in damages and recovery costs",
+      "confidence": 0.93,
+      "base_confidence": 0.88,
+      "llm_adjustment": 0.05,
+      "security_note": "Resource is internet-facing AND has an identity/role attached. If compromised, attacker gains both network access and cloud permissions. Review and restrict IAM role to least privilege.",
+      "security_risk_level": "CRITICAL",
+      "security_risk_score": 100,
+      "all_security_risks": [
+        {
+          "check": "blast_radius",
+          "severity": "HIGH",
+          "description": "Resource is internet-facing AND has an identity/role attached. If compromised, attacker gains both network access and cloud permissions. Review and restrict IAM role to least privilege.",
+          "recommended_action": "Apply least-privilege IAM policy. Consider removing identity if not needed."
+        },
+        {
+          "check": "ddos_or_breach_signal",
+          "severity": "CRITICAL",
+          "description": "Internet-facing resource with 85% network utilization. Could indicate an active DDoS attack, port scanning, or unauthorized bulk data transfer.",
+          "recommended_action": "Enable AWS Shield / WAF. Review security groups. Check for open ports."
+        },
+        {
+          "check": "cryptomining_or_bruteforce_signal",
+          "severity": "HIGH",
+          "description": "Internet-facing resource with 95% CPU avg. High CPU on a public instance can indicate crypto-mining malware or an active brute-force attack being processed.",
+          "recommended_action": "Run malware scan. Check for unknown processes. Review SSH/RDP access logs."
+        },
+        {
+          "check": "memory_exhaustion_dos_risk",
+          "severity": "MEDIUM",
+          "description": "Internet-facing resource with 92% memory usage. Memory exhaustion on public resources can cause service outages \u2014 a potential denial-of-service condition.",
+          "recommended_action": "Investigate memory usage. Check for memory leak or malicious process."
+        }
+      ],
+      "raw_metrics": {
+        "cpu_avg": 95,
+        "cpu_p95": 99,
+        "memory_avg": 92,
+        "network_pct": 85,
+        "internet_facing": true,
+        "identity_attached": true
+      },
+      "llm_used": true,
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    {
+      "resource_id": "i-5",
+      "is_anomalous": false,
+      "anomaly_type": "none",
+      "all_anomaly_types": [],
+      "reason": "The resource's CPU and memory utilization are within acceptable ranges, and the security scanner findings indicate no significant risks, suggesting that the resource is healthy and secure. However, the average CPU utilization is relatively high at 45%, which may indicate potential performance issues if the workload increases. The resource's network utilization is moderate at 30%, which is not a cause for concern",
+      "summary": "The resource is operating within normal parameters with no significant security risks detected",
+      "llm_insight": "The lack of internet-facing exposure and the presence of an attached identity may indicate that the resource is an internal service or worker node, which could be a deliberate design choice to minimize security risks",
+      "suggested_action": "Monitor the resource's CPU utilization and adjust the instance type or optimize the workload as needed to prevent potential performance issues",
+      "priority": "low",
+      "estimated_cost_impact": "No significant cost impact is expected, but optimizing the instance type or workload may lead to cost savings",
+      "confidence": 0.0,
+      "base_confidence": 0.0,
+      "llm_adjustment": 0.0,
+      "security_note": "No significant security risks detected.",
+      "security_risk_level": "NONE",
+      "security_risk_score": 0,
+      "all_security_risks": [
+        {
+          "check": "no_security_risk_detected",
+          "severity": "NONE",
+          "description": "No significant security risks detected for this resource.",
+          "recommended_action": "Continue monitoring. Maintain regular audits."
+        }
+      ],
+      "raw_metrics": {
+        "cpu_avg": 45,
+        "cpu_p95": 60,
+        "memory_avg": 50,
+        "network_pct": 30,
+        "internet_facing": false,
+        "identity_attached": true
+      },
+      "llm_used": true,
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    {
+      "resource_id": "i-6",
+      "is_anomalous": true,
+      "anomaly_type": "over_provisioned",
+      "all_anomaly_types": [
+        "over_provisioned",
+        "network_saturation",
+        "suspicious_network_activity"
+      ],
+      "reason": "The resource's low CPU and memory utilization, combined with high network usage, suggests potential data exfiltration or unauthorized bulk data transfer, which could lead to significant security breaches and data loss. The internet-facing nature of the resource exacerbates this risk. The resource's over-provisioning also results in unnecessary costs and inefficient resource allocation",
+      "summary": "The resource is severely over-provisioned and exhibits suspicious network activity, posing a critical security risk",
+      "llm_insight": "The combination of low CPU and high network usage may indicate a 'low-and-slow' attack pattern, which could be designed to evade detection by traditional security monitoring tools",
+      "suggested_action": "Immediately investigate and mitigate potential security threats by reviewing network logs and traffic patterns, and consider reconfiguring the resource to optimize provisioning and reduce attack surface",
+      "priority": "critical",
+      "estimated_cost_impact": "Potential cost savings from right-sizing the resource, estimated to be around 70-80% of current costs, depending on the specific cloud provider and pricing model",
+      "confidence": 0.97,
+      "base_confidence": 0.92,
+      "llm_adjustment": 0.05,
+      "security_note": "CPU is very low (3%) but network usage is very high (90%). This pattern is a classic indicator of data exfiltration \u2014 a process silently sending data out.",
+      "security_risk_level": "CRITICAL",
+      "security_risk_score": 95,
+      "all_security_risks": [
+        {
+          "check": "data_exfiltration_signal",
+          "severity": "CRITICAL",
+          "description": "CPU is very low (3%) but network usage is very high (90%). This pattern is a classic indicator of data exfiltration \u2014 a process silently sending data out.",
+          "recommended_action": "Immediately inspect network flows. Enable VPC flow logs. Consider isolating instance."
+        },
+        {
+          "check": "ddos_or_breach_signal",
+          "severity": "CRITICAL",
+          "description": "Internet-facing resource with 90% network utilization. Could indicate an active DDoS attack, port scanning, or unauthorized bulk data transfer.",
+          "recommended_action": "Enable AWS Shield / WAF. Review security groups. Check for open ports."
+        }
+      ],
+      "raw_metrics": {
+        "cpu_avg": 3,
+        "cpu_p95": 8,
+        "memory_avg": 10,
+        "network_pct": 90,
+        "internet_facing": true,
+        "identity_attached": false
+      },
+      "llm_used": true,
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    {
+      "resource_id": "i-7",
+      "is_anomalous": true,
+      "anomaly_type": "memory_pressure",
+      "all_anomaly_types": [
+        "memory_pressure"
+      ],
+      "reason": "The average memory usage of 88% is abnormally high, indicating potential memory leaks or inefficient resource allocation, which may lead to out-of-memory errors or swapping, causing service disruptions and impacting user experience. This issue is further exacerbated by the resource's high CPU usage, with an average of 60% and a 95th percentile of 75%. The lack of internet-facing exposure and identity attachment reduces the security risk, but the performance impact remains a significant concern",
+      "summary": "The resource i-7 is experiencing critically high memory usage, posing a significant risk to its stability and performance",
+      "llm_insight": "The combination of high CPU and memory usage, despite not being internet-facing, may indicate a misconfigured or inefficient internal process, which could be a sign of a larger architectural issue that requires attention",
+      "suggested_action": "Investigate and optimize the application's memory usage by reviewing code, adjusting configuration settings, and potentially scaling up resources or implementing more efficient caching mechanisms",
+      "priority": "critical",
+      "estimated_cost_impact": "If left unaddressed, the high memory usage could lead to increased instance sizes or additional resources to mitigate performance issues, resulting in a potential 20-50% increase in monthly costs",
+      "confidence": 0.9,
+      "base_confidence": 0.85,
+      "llm_adjustment": 0.05,
+      "security_note": "No significant security risks detected.",
+      "security_risk_level": "NONE",
+      "security_risk_score": 0,
+      "all_security_risks": [
+        {
+          "check": "no_security_risk_detected",
+          "severity": "NONE",
+          "description": "No significant security risks detected for this resource.",
+          "recommended_action": "Continue monitoring. Maintain regular audits."
+        }
+      ],
+      "raw_metrics": {
+        "cpu_avg": 60,
+        "cpu_p95": 75,
+        "memory_avg": 88,
+        "network_pct": 20,
+        "internet_facing": false,
+        "identity_attached": false
+      },
+      "llm_used": true,
+      "model_used": "llama-3.3-70b-versatile"
+    }
+  ]
+}

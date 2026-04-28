@@ -1,0 +1,65 @@
+[
+  {
+    "resource_id": "i-1",
+    "cpu_avg": 2,
+    "cpu_p95": 5,
+    "memory_avg": 70,
+    "network_pct": 10,
+    "internet_facing": true,
+    "identity_attached": true
+  },
+  {
+    "resource_id": "i-2",
+    "cpu_avg": 85,
+    "cpu_p95": 98,
+    "memory_avg": 40,
+    "network_pct": 60,
+    "internet_facing": false,
+    "identity_attached": false
+  },
+  {
+    "resource_id": "i-3",
+    "cpu_avg": 1,
+    "cpu_p95": 2,
+    "memory_avg": 15,
+    "network_pct": 5,
+    "internet_facing": false,
+    "identity_attached": false
+  },
+  {
+    "resource_id": "i-4",
+    "cpu_avg": 95,
+    "cpu_p95": 99,
+    "memory_avg": 92,
+    "network_pct": 85,
+    "internet_facing": true,
+    "identity_attached": true
+  },
+  {
+    "resource_id": "i-5",
+    "cpu_avg": 45,
+    "cpu_p95": 60,
+    "memory_avg": 50,
+    "network_pct": 30,
+    "internet_facing": false,
+    "identity_attached": true
+  },
+  {
+    "resource_id": "i-6",
+    "cpu_avg": 3,
+    "cpu_p95": 8,
+    "memory_avg": 10,
+    "network_pct": 90,
+    "internet_facing": true,
+    "identity_attached": false
+  },
+  {
+    "resource_id": "i-7",
+    "cpu_avg": 60,
+    "cpu_p95": 75,
+    "memory_avg": 88,
+    "network_pct": 20,
+    "internet_facing": false,
+    "identity_attached": false
+  }
+]
